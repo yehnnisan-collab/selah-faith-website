@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selah Faith — Christian apparel with purpose. Wear your faith, share His love.">
+  <title>Selah Faith | Wear Your Faith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Selah Faith home">
+      <span class="brand-mark">S</span>
+      <span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#ordering">How to Order</a>
+    </nav>
+    <button class="cart-button" id="cartButton">Bag <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">FAITH-INSPIRED CLOTHING & ACCESSORIES</p>
+        <h1>Wear your faith.<br><em>Share His love.</em></h1>
+        <p class="hero-text">Thoughtfully designed pieces that carry a message beyond the moment. Let what you wear point hearts to Him.</p>
+        <a class="button button-dark" href="#shop">EXPLORE THE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Selah Faith collection visual">
+        <div class="sun-disc"></div>
+        <div class="shirt-shape"><span>יהוה</span><small>YAHWEH</small></div>
+        <div class="hero-stamp">FAITH<br>OVER<br>FEAR</div>
+        <p class="art-caption">A QUIET REMINDER<br>OF WHAT MATTERS MOST.</p>
+      </div>
+    </section>
+
+    <section class="values-strip">
+      <span>✦ PURPOSE IN EVERY PIECE</span><span>✦ SCRIPTURE-INSPIRED</span><span>✦ MADE TO SHARE HIS LOVE</span>
+    </section>
+
+    <section class="shop-section section-wrap" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>reminder.</em></h2></div>
+        <p>Everyday essentials. Eternal message.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All</button>
+        <button class="filter" data-category="Christian T-shirts">Christian T-shirts</button>
+        <button class="filter" data-category="Oversized T-shirts">Oversized</button>
+        <button class="filter" data-category="Hoodies">Hoodies</button>
+        <button class="filter" data-category="Caps">Caps</button>
+        <button class="filter" data-category="Tote Bags">Tote Bags</button>
+        <button class="filter" data-category="Accessories">Accessories</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="edit-note">Sample products and prices are placeholders. Update them before publishing your store.</p>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="story-art"><div class="story-circle">SELAH<br><span>pause & reflect</span></div></div>
+      <div class="story-copy">
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2>More than apparel.<br><em>A message to carry.</em></h2>
+        <p>Selah Faith was created around a simple belief: what we wear can be a gentle reminder of the One we live for. Our faith-inspired clothing and accessories are designed to encourage, uplift, and share His love in everyday life.</p>
+        <p class="scripture">“Whatever you do, do it all for the glory of God.” <span>— 1 Corinthians 10:31</span></p>
+      </div>
+    </section>
+
+    <section class="order-section section-wrap" id="ordering">
+      <p class="eyebrow">SIMPLE & EASY</p><h2>How to <em>order</em></h2>
+      <div class="steps">
+        <article><b>01</b><h3>Choose your pieces</h3><p>Browse the collection and add your favorites to your bag.</p></article>
+        <article><b>02</b><h3>Review your order</h3><p>Check your selected items, sizes, quantities, and total.</p></article>
+        <article><b>03</b><h3>Send your order</h3><p>Copy your order summary and send it to Selah Faith through your chosen contact channel.</p></article>
+      </div>
+      <div class="payment-note"><strong>Payment methods</strong><span>Bank Transfer · GCash</span><small>Payment details will be provided and confirmed directly by Selah Faith. Please wait for order confirmation before sending payment.</small></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span></a>
+    <p>Christian apparel with purpose.</p>
+    <div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#ordering">How to Order</a></div>
+    <small>© <span id="year"></span> Selah Faith. All rights reserved.</small>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-head"><h2>Your bag</h2><button id="closeCart" aria-label="Close bag">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is waiting for something meaningful.</p></div>
+    <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₱0</strong></div><p class="shipping-note">Shipping fee, if any, will be confirmed separately.</p><button class="button button-dark full-button" id="copyOrder">COPY ORDER SUMMARY</button><p class="copy-feedback" id="copyFeedback" aria-live="polite"></p></div>
+  </aside>
+  <script src="script.js"></script>
+</body>
+</html>
