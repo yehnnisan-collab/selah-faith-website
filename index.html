@@ -91,11 +91,76 @@
   </footer>
 
   <div class="cart-overlay" id="cartOverlay"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
-    <div class="cart-head"><h2>Your bag</h2><button id="closeCart" aria-label="Close bag">×</button></div>
-    <div id="cartItems" class="cart-items"><p class="empty-cart">Your bag is waiting for something meaningful.</p></div>
-    <div class="cart-bottom"><div class="total-row"><span>Subtotal</span><strong id="cartTotal">₱0</strong></div><p class="shipping-note">Shipping fee, if any, will be confirmed separately.</p><button class="button button-dark full-button" id="copyOrder">COPY ORDER SUMMARY</button><p class="copy-feedback" id="copyFeedback" aria-live="polite"></p></div>
-  </aside>
-  <script src="script.js"></script>
-</body>
-</html>
+  
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="cart-head">
+    <h2>Your bag</h2>
+    <button id="closeCart" aria-label="Close bag">×</button>
+  </div>
+
+  <div id="cartItems" class="cart-items">
+    <p class="empty-cart">Your bag is waiting for something meaningful.</p>
+  </div>
+
+  <div class="cart-bottom">
+    <div class="total-row">
+      <span>Subtotal</span>
+      <strong id="cartTotal">₱0</strong>
+    </div>
+
+    <p class="shipping-note">
+      Shipping fee, if any, will be confirmed separately.
+    </p>
+
+    <button class="button button-dark full-button" id="checkoutButton" type="button">
+      PROCEED TO CHECKOUT
+    </button>
+
+    <button class="button button-dark full-button" id="copyOrder" type="button">
+      COPY ORDER SUMMARY
+    </button>
+
+    <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+  </div>
+
+  <div id="checkoutFormSection" hidden>
+    <h2>Checkout Details</h2>
+    <p>Please provide your information to complete your order.</p>
+
+    <form id="checkoutForm">
+      <label for="customerName">Full Name *</label>
+      <input type="text" id="customerName" name="name" required>
+
+      <label for="customerEmail">Email Address *</label>
+      <input type="email" id="customerEmail" name="email" required>
+
+      <label for="customerPhone">Contact Number *</label>
+      <input type="tel" id="customerPhone" name="phone" required>
+
+      <label for="customerAddress">Complete Delivery Address *</label>
+      <textarea id="customerAddress" name="address" rows="4" required
+        placeholder="House No., Street, Barangay, City, Province, ZIP Code"></textarea>
+
+      <label for="paymentMethod">Payment Method *</label>
+      <select id="paymentMethod" name="payment" required>
+        <option value="">Select payment method</option>
+        <option value="GCash">GCash</option>
+        <option value="Bank Transfer">Bank Transfer</option>
+      </select>
+
+      <p id="checkoutTotal"></p>
+
+      <button class="button button-dark full-button" type="submit" id="placeOrderButton">
+        PLACE ORDER
+      </button>
+
+      <button class="button full-button" type="button" id="backToBag">
+        BACK TO BAG
+      </button>
+
+      <p id="checkoutFeedback" aria-live="polite"></p>
+    </form>
+  </div>
+</aside>
