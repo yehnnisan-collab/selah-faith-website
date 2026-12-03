@@ -60,3 +60,5 @@ document.getElementById("menuToggle").addEventListener("click",()=>document.getE
 document.querySelectorAll("#mainNav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent=new Date().getFullYear();
 renderProducts();renderCart();
+// SELAH FAITH GOOGLE SHEETS CONNECTION
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy10UQF565cU1FmHumHiPk58H9c8U0x5uQr5TuwPq_167jU9upnXPfhO4aY2Sdlha9mQ/exec";
