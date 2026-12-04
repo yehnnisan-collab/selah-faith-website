@@ -10,7 +10,7 @@ const products = [
   {id:8,name:"Grace Upon Grace Tee",category:"Christian T-shirts",price:650,tag:"GRACE",sub:"UPON GRACE"}
 ];
 
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxy10UQF565cU1FmHumHiPk58H9c8U0x5uQr5TuwPq_167jU9upnXPfhO4aY2Sdlha9mQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmM6H-LOeAlH_chAHkbciYlu6qSQsqJrWZSmZTgHSklyJuqzjedNFNG8XkuyjW42I6mg/exec";
 
 const sizes = ["S","M","L","XL","XXL"];
 let cart = [];
