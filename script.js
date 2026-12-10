@@ -26,6 +26,31 @@ const cartBottom = document.querySelector(".cart-bottom");
 const checkoutSection = document.getElementById("checkoutFormSection");
 const checkoutForm = document.getElementById("checkoutForm");
 
+function getSelectedSize(product) {
+  if (!hasSizes(product)) return "";
+  const selector = grid.querySelector(`[data-size-for="${product.id}"]`);
+  const selectedSize = selector ? selector.value : "";
+  if (!selectedSize) {
+    alert("Please select a size first.");
+    if (selector) selector.focus();
+    return null;
+  }
+  return selectedSize;
+}
+
+function addItemToCart(product, selectedSize) {
+  const found = cart.find(
+    item => item.id === product.id && item.size === selectedSize
+  );
+
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({id:product.id, qty:1, size:selectedSize});
+  }
+  renderCart();
+}
+
 function renderProducts(category = "All") {
   grid.innerHTML = "";
 
@@ -53,7 +78,10 @@ function renderProducts(category = "All") {
           <span class="price">${money(p.price)}</span>
         </div>
         ${sizeSelector}
-        <button class="add-button" data-id="${p.id}">ADD TO BAG +</button>
+        <div class="product-actions">
+          <button class="add-button" data-action="add" data-id="${p.id}" type="button">ADD TO CART</button>
+          <button class="buy-now-button" data-action="buy" data-id="${p.id}" type="button">BUY NOW</button>
+        </div>
       `;
 
       grid.appendChild(card);
@@ -64,51 +92,43 @@ document.getElementById("filters").addEventListener("click", e => {
   if (!e.target.matches(".filter")) return;
 
   document.querySelectorAll(".filter")
-    .forEach(b => b.classList.remove("active"));
+    .forEach(button => button.classList.remove("active"));
 
   e.target.classList.add("active");
   renderProducts(e.target.dataset.category);
 });
 
+// Product buttons: Add to Cart or Buy Now
 grid.addEventListener("click", e => {
-  const button = e.target.closest(".add-button");
+  const button = e.target.closest("button[data-action]");
   if (!button) return;
 
   const id = Number(button.dataset.id);
   const product = products.find(p => p.id === id);
   if (!product) return;
 
-  let selectedSize = "";
+  const selectedSize = getSelectedSize(product);
+  if (selectedSize === null) return;
 
-  if (hasSizes(product)) {
-    const selector = grid.querySelector(`[data-size-for="${id}"]`);
-    selectedSize = selector.value;
-
-    if (!selectedSize) {
-      alert("Please select a size first.");
-      selector.focus();
-      return;
-    }
+  if (button.dataset.action === "add") {
+    addItemToCart(product, selectedSize);
+    openCart();
+    return;
   }
 
-  const found = cart.find(
-    x => x.id === id && x.size === selectedSize
-  );
-
-  if (found) {
-    found.qty++;
-  } else {
-    cart.push({id, qty:1, size:selectedSize});
+  if (button.dataset.action === "buy") {
+    // Buy Now replaces the bag with only this selected product.
+    cart = [{id:product.id, qty:1, size:selectedSize}];
+    renderCart();
+    openCart();
+    showCheckout();
   }
-
-  renderCart();
-  openCart();
 });
 
 function calculateTotal() {
   return cart.reduce((sum, item) => {
     const product = products.find(p => p.id === item.id);
-    return sum + product.price * item.qty;
+    return sum + (product ? product.price * item.qty : 0);
   }, 0);
 }
 
@@ -121,7 +141,9 @@ function renderCart() {
       '<p class="empty-cart">Your bag is waiting for something meaningful.</p>';
   } else {
     cartItems.innerHTML = cart.map(item => {
-      const p = products.find(y => y.id === item.id);
+      const product = products.find(p => p.id === item.id);
+      if (!product) return "";
+
       const sizeText = item.size
         ? `<small>Size: ${item.size}</small>`
         : "";
@@ -129,23 +151,21 @@ function renderCart() {
       return `
         <div class="cart-line">
           <div>
-            <strong>${p.name}</strong>
+            <strong>${product.name}</strong>
             ${sizeText}
-            <small>${money(p.price)} each</small>
+            <small>${money(product.price)} each</small>
           </div>
           <div class="qty-controls">
-            <button data-action="minus" data-id="${p.id}" data-size="${item.size}">−</button>
+            <button type="button" data-action="minus" data-id="${product.id}" data-size="${item.size}" aria-label="Decrease quantity">−</button>
             <span>${item.qty}</span>
-            <button data-action="plus" data-id="${p.id}" data-size="${item.size}">+</button>
+            <button type="button" data-action="plus" data-id="${product.id}" data-size="${item.size}" aria-label="Increase quantity">+</button>
           </div>
         </div>
       `;
     }).join("");
   }
 
-  document.getElementById("cartTotal").textContent =
-    money(calculateTotal());
-
+  document.getElementById("cartTotal").textContent = money(calculateTotal());
   document.getElementById("checkoutTotal").textContent =
     "Order Total: " + money(calculateTotal());
 }
@@ -156,7 +176,6 @@ cartItems.addEventListener("click", e => {
 
   const id = Number(button.dataset.id);
   const size = button.dataset.size || "";
-
   const item = cart.find(x => x.id === id && x.size === size);
   if (!item) return;
 
@@ -186,7 +205,6 @@ function showCheckout() {
   cartItems.hidden = true;
   cartBottom.hidden = true;
   checkoutSection.hidden = false;
-
   renderCart();
 }
 
@@ -194,54 +212,49 @@ function backToBag() {
   checkoutSection.hidden = true;
   cartItems.hidden = false;
   cartBottom.hidden = false;
-
   document.getElementById("checkoutFeedback").textContent = "";
 }
 
-document.getElementById("cartButton")
-  .addEventListener("click", openCart);
+document.getElementById("cartButton").addEventListener("click", () => {
+  checkoutSection.hidden = true;
+  cartItems.hidden = false;
+  cartBottom.hidden = false;
+  openCart();
+});
 
-document.getElementById("closeCart")
-  .addEventListener("click", closeCart);
-
-document.getElementById("cartOverlay")
-  .addEventListener("click", closeCart);
-
-document.getElementById("checkoutButton")
-  .addEventListener("click", showCheckout);
-
-document.getElementById("backToBag")
-  .addEventListener("click", backToBag);
+document.getElementById("closeCart").addEventListener("click", closeCart);
+document.getElementById("cartOverlay").addEventListener("click", closeCart);
+document.getElementById("checkoutButton").addEventListener("click", showCheckout);
+document.getElementById("backToBag").addEventListener("click", backToBag);
 
 // Copy order summary
-document.getElementById("copyOrder")
-  .addEventListener("click", async () => {
-    const feedback = document.getElementById("copyFeedback");
+document.getElementById("copyOrder").addEventListener("click", async () => {
+  const feedback = document.getElementById("copyFeedback");
 
-    if (!cart.length) {
-      feedback.textContent = "Add an item to your bag first.";
-      return;
-    }
+  if (!cart.length) {
+    feedback.textContent = "Add an item to your bag first.";
+    return;
+  }
 
-    const lines = cart.map(item => {
-      const p = products.find(y => y.id === item.id);
-      const size = item.size ? ` | Size: ${item.size}` : "";
-      return `${p.name}${size} x ${item.qty} — ${money(p.price * item.qty)}`;
-    });
+  const lines = cart.map(item => {
+    const product = products.find(p => p.id === item.id);
+    const size = item.size ? ` | Size: ${item.size}` : "";
+    return `${product.name}${size} x ${item.qty} — ${money(product.price * item.qty)}`;
+  });
 
-    const summary = `SELAH FAITH ORDER
+  const summary = `SELAH FAITH ORDER
 ${lines.join("\n")}
 Subtotal: ${money(calculateTotal())}`;
 
-    try {
-      await navigator.clipboard.writeText(summary);
-      feedback.textContent = "Order summary copied!";
-    } catch {
-      feedback.textContent = "Copy unavailable. Please try again on a secure website.";
-    }
-  });
+  try {
+    await navigator.clipboard.writeText(summary);
+    feedback.textContent = "Order summary copied!";
+  } catch {
+    feedback.textContent = "Copy unavailable. Please try again on a secure website.";
+  }
+});
 
-// Submit checkout
+// Submit checkout order to Google Sheets through Apps Script
 checkoutForm.addEventListener("submit", async e => {
   e.preventDefault();
 
@@ -284,6 +297,7 @@ checkoutForm.addEventListener("submit", async e => {
     phone,
     address,
     payment,
+    total: calculateTotal(),
     items: cart.map(item => ({
       id: item.id,
       size: item.size,
@@ -294,32 +308,26 @@ checkoutForm.addEventListener("submit", async e => {
   isSubmitting = true;
   button.disabled = true;
   button.textContent = "SENDING ORDER...";
-  feedback.textContent = "Please wait while your order request is being sent.";
+  feedback.textContent = "Submitting your order request. Please wait.";
 
   try {
     const body = new URLSearchParams();
     body.append("payload", JSON.stringify(payload));
 
-    // no-cors prevents the browser from blocking the
-    // cross-origin request. The response cannot be read.
+    // The no-cors response cannot confirm whether Sheets saved the order.
     await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
-      body: body
+      body
     });
 
     feedback.textContent =
-      "Your order request has been sent. Please wait for Selah Faith to confirm your order and payment details through your contact information. Keep your order details until confirmation.";
-
-    button.textContent = "ORDER REQUEST SENT";
-
-    // Keep the cart intact until the order is verified.
+      "Your order request has been submitted. Please wait for Selah Faith to confirm your order and payment details before sending payment.";
+    button.textContent = "REQUEST SUBMITTED";
   } catch (error) {
     console.error("Order submission error:", error);
-
     feedback.textContent =
-      "We could not send your order request. Please check your internet connection and try again. If you are unsure whether it was submitted, contact Selah Faith before retrying.";
-    
+      "We could not submit your order. Please check your internet connection and try again. If unsure whether it went through, contact Selah Faith before retrying.";
     button.disabled = false;
     button.textContent = "TRY AGAIN";
   } finally {
@@ -332,14 +340,13 @@ document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("mainNav").classList.toggle("open");
 });
 
-document.querySelectorAll("#mainNav a").forEach(a => {
-  a.addEventListener("click", () => {
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
     document.getElementById("mainNav").classList.remove("open");
   });
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 renderProducts();
 renderCart();
