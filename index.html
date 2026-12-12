@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,20 +9,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="announcement">CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE</div>
+
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Selah Faith home">
       <span class="brand-mark">S</span>
       <span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#ordering">How to Order</a>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#story">Our Story</a>
+      <a href="#prayer">Prayer Request</a>
+      <a href="#ordering">How to Order</a>
     </nav>
-    <button class="cart-button" id="cartButton">Bag <span id="cartCount">0</span></button>
+    <button class="cart-button" id="cartButton" type="button">Bag <span id="cartCount">0</span></button>
   </header>
 
   <main>
@@ -41,29 +47,38 @@
     </section>
 
     <section class="values-strip">
-      <span>✦ PURPOSE IN EVERY PIECE</span><span>✦ SCRIPTURE-INSPIRED</span><span>✦ MADE TO SHARE HIS LOVE</span>
+      <span>✦ PURPOSE IN EVERY PIECE</span>
+      <span>✦ SCRIPTURE-INSPIRED</span>
+      <span>✦ MADE TO SHARE HIS LOVE</span>
     </section>
 
     <section class="shop-section section-wrap" id="shop">
       <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>reminder.</em></h2></div>
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Find your <em>reminder.</em></h2>
+        </div>
         <p>Everyday essentials. Eternal message.</p>
       </div>
+
       <div class="filters" id="filters">
-        <button class="filter active" data-category="All">All</button>
-        <button class="filter" data-category="Christian T-shirts">Christian T-shirts</button>
-        <button class="filter" data-category="Oversized T-shirts">Oversized</button>
-        <button class="filter" data-category="Hoodies">Hoodies</button>
-        <button class="filter" data-category="Caps">Caps</button>
-        <button class="filter" data-category="Tote Bags">Tote Bags</button>
-        <button class="filter" data-category="Accessories">Accessories</button>
+        <button class="filter active" data-category="All" type="button">All</button>
+        <button class="filter" data-category="Christian T-shirts" type="button">Christian T-shirts</button>
+        <button class="filter" data-category="Oversized T-shirts" type="button">Oversized</button>
+        <button class="filter" data-category="Hoodies" type="button">Hoodies</button>
+        <button class="filter" data-category="Caps" type="button">Caps</button>
+        <button class="filter" data-category="Tote Bags" type="button">Tote Bags</button>
+        <button class="filter" data-category="Accessories" type="button">Accessories</button>
       </div>
+
       <div class="product-grid" id="productGrid"></div>
       <p class="edit-note">Sample products and prices are placeholders. Update them before publishing your store.</p>
     </section>
 
     <section class="story-section" id="story">
-      <div class="story-art"><div class="story-circle">SELAH<br><span>pause & reflect</span></div></div>
+      <div class="story-art">
+        <div class="story-circle">SELAH<br><span>pause & reflect</span></div>
+      </div>
       <div class="story-copy">
         <p class="eyebrow">A LITTLE ABOUT US</p>
         <h2>More than apparel.<br><em>A message to carry.</em></h2>
@@ -72,96 +87,177 @@
       </div>
     </section>
 
-    <section class="order-section section-wrap" id="ordering">
-      <p class="eyebrow">SIMPLE & EASY</p><h2>How to <em>order</em></h2>
-      <div class="steps">
-        <article><b>01</b><h3>Choose your pieces</h3><p>Browse the collection and add your favorites to your bag.</p></article>
-        <article><b>02</b><h3>Review your order</h3><p>Check your selected items, sizes, quantities, and total.</p></article>
-        <article><b>03</b><h3>Send your order</h3><p>Copy your order summary and send it to Selah Faith through your chosen contact channel.</p></article>
+    <!-- PRAYER REQUEST SECTION -->
+    <section class="prayer-section section-wrap" id="prayer">
+      <div class="prayer-intro">
+        <p class="eyebrow">✦ A MOMENT OF FAITH ✦</p>
+        <h2>You're Not Alone.</h2>
+        <h3>We Believe in the Power of Prayer.</h3>
+        <p>No matter what you’re facing, you’re not alone. Share your prayer request with us, and our prayer team will lift you up in faith—believing with you for God’s perfect timing, guidance, and breakthrough.</p>
+        <div class="prayer-ornament" aria-hidden="true">— ✧ —</div>
       </div>
-      <div class="payment-note"><strong>Payment methods</strong><span>Bank Transfer · GCash</span><small>Payment details will be provided and confirmed directly by Selah Faith. Please wait for order confirmation before sending payment.</small></div>
+
+      <div class="prayer-form-card">
+        <div class="prayer-form-heading">
+          <h3>Share Your Prayer Request</h3>
+          <p>We're honored to pray with you.</p>
+        </div>
+
+        <form id="prayerRequestForm">
+          <div class="prayer-field">
+            <label for="prayerName">Your Name <span>(Optional)</span></label>
+            <input type="text" id="prayerName" name="name" maxlength="100" autocomplete="name" placeholder="Enter your name">
+          </div>
+
+          <div class="prayer-field">
+            <label for="prayerEmail">Email Address <span>(Optional)</span></label>
+            <input type="email" id="prayerEmail" name="email" maxlength="254" autocomplete="email" placeholder="Enter your email address">
+          </div>
+
+          <div class="prayer-field">
+            <label for="prayerMessage">Prayer Request <span class="required-mark">*</span></label>
+            <textarea id="prayerMessage" name="request" rows="6" maxlength="5000" required placeholder="Tell us how we can pray for you..."></textarea>
+            <small class="prayer-help">Please do not include passwords, financial account details, or other highly sensitive information.</small>
+          </div>
+
+          <!-- Honeypot anti-spam field. Real visitors should leave this empty. -->
+          <div class="prayer-honeypot" aria-hidden="true">
+            <label for="prayerWebsite">Leave this field empty</label>
+            <input type="text" id="prayerWebsite" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="prayer-privacy-note">
+            <span aria-hidden="true">🔒</span>
+            <p>Your request will be kept private and shared only with authorized members of the Selah Faith prayer team.</p>
+          </div>
+
+          <button class="button button-dark full-button prayer-submit" type="submit" id="prayerSubmitButton">
+            SEND PRAYER REQUEST <span>↗</span>
+          </button>
+
+          <p class="prayer-feedback" id="prayerFeedback" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+
+      <div class="prayer-scripture">
+        <p>“Pray without ceasing.”</p>
+        <span>1 THESSALONIANS 5:17</span>
+      </div>
+    </section>
+
+    <section class="order-section section-wrap" id="ordering">
+      <p class="eyebrow">SIMPLE & EASY</p>
+      <h2>How to <em>order</em></h2>
+      <div class="steps">
+        <article>
+          <b>01</b>
+          <h3>Choose your pieces</h3>
+          <p>Browse the collection and add your favorites to your bag.</p>
+        </article>
+        <article>
+          <b>02</b>
+          <h3>Review your order</h3>
+          <p>Check your selected items, sizes, quantities, and total.</p>
+        </article>
+        <article>
+          <b>03</b>
+          <h3>Send your order</h3>
+          <p>Copy your order summary and send it to Selah Faith through your chosen contact channel.</p>
+        </article>
+      </div>
+      <div class="payment-note">
+        <strong>Payment methods</strong>
+        <span>Bank Transfer · GCash</span>
+        <small>Payment details will be provided and confirmed directly by Selah Faith. Please wait for order confirmation before sending payment.</small>
+      </div>
     </section>
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="#home"><span class="brand-mark">S</span><span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span></a>
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">S</span>
+      <span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span>
+    </a>
     <p>Christian apparel with purpose.</p>
-    <div class="footer-links"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#ordering">How to Order</a></div>
+    <div class="footer-links">
+      <a href="#shop">Shop</a>
+      <a href="#story">Our Story</a>
+      <a href="#prayer">Prayer Request</a>
+      <a href="#ordering">How to Order</a>
+    </div>
     <small>© <span id="year"></span> Selah Faith. All rights reserved.</small>
   </footer>
-  
-<div class="cart-overlay" id="cartOverlay"></div>
 
-<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
-  <div class="cart-head">
-    <h2>Your bag</h2>
-    <button id="closeCart" aria-label="Close bag">×</button>
-  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
 
-  <div id="cartItems" class="cart-items">
-    <p class="empty-cart">Your bag is waiting for something meaningful.</p>
-  </div>
-
-  <div class="cart-bottom">
-    <div class="total-row">
-      <span>Subtotal</span>
-      <strong id="cartTotal">₱0</strong>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="cart-head">
+      <h2>Your bag</h2>
+      <button id="closeCart" aria-label="Close bag" type="button">×</button>
     </div>
 
-    <p class="shipping-note">
-      Shipping fee, if any, will be confirmed separately.
-    </p>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Your bag is waiting for something meaningful.</p>
+    </div>
 
-    <button class="button button-dark full-button" id="checkoutButton" type="button">
-      PROCEED TO CHECKOUT
-    </button>
+    <div class="cart-bottom">
+      <div class="total-row">
+        <span>Subtotal</span>
+        <strong id="cartTotal">₱0</strong>
+      </div>
 
-    <button class="button button-dark full-button" id="copyOrder" type="button">
-      COPY ORDER SUMMARY
-    </button>
+      <p class="shipping-note">Shipping fee, if any, will be confirmed separately.</p>
 
-    <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
-  </div>
-
-  <div id="checkoutFormSection" hidden>
-    <h2>Checkout Details</h2>
-    <p>Please provide your information to complete your order.</p>
-
-    <form id="checkoutForm">
-      <label for="customerName">Full Name *</label>
-      <input type="text" id="customerName" name="name" required>
-
-      <label for="customerEmail">Email Address *</label>
-      <input type="email" id="customerEmail" name="email" required>
-
-      <label for="customerPhone">Contact Number *</label>
-      <input type="tel" id="customerPhone" name="phone" required>
-
-      <label for="customerAddress">Complete Delivery Address *</label>
-      <textarea id="customerAddress" name="address" rows="4" required
-        placeholder="House No., Street, Barangay, City, Province, ZIP Code"></textarea>
-
-      <label for="paymentMethod">Payment Method *</label>
-      <select id="paymentMethod" name="payment" required>
-        <option value="">Select payment method</option>
-        <option value="GCash">GCash</option>
-        <option value="Bank Transfer">Bank Transfer</option>
-      </select>
-
-      <p id="checkoutTotal"></p>
-
-      <button class="button button-dark full-button" type="submit" id="placeOrderButton">
-        PLACE ORDER
+      <button class="button button-dark full-button" id="checkoutButton" type="button">
+        PROCEED TO CHECKOUT
       </button>
 
-      <button class="button full-button" type="button" id="backToBag">
-        BACK TO BAG
+      <button class="button button-dark full-button" id="copyOrder" type="button">
+        COPY ORDER SUMMARY
       </button>
 
-      <p id="checkoutFeedback" aria-live="polite"></p>
-    </form>
-  </div>
-</aside>
-<script src="script.js" defer></script>
+      <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+    </div>
+
+    <div id="checkoutFormSection" hidden>
+      <h2>Checkout Details</h2>
+      <p>Please provide your information to complete your order.</p>
+
+      <form id="checkoutForm">
+        <label for="customerName">Full Name *</label>
+        <input type="text" id="customerName" name="name" required>
+
+        <label for="customerEmail">Email Address *</label>
+        <input type="email" id="customerEmail" name="email" required>
+
+        <label for="customerPhone">Contact Number *</label>
+        <input type="tel" id="customerPhone" name="phone" required>
+
+        <label for="customerAddress">Complete Delivery Address *</label>
+        <textarea id="customerAddress" name="address" rows="4" required placeholder="House No., Street, Barangay, City, Province, ZIP Code"></textarea>
+
+        <label for="paymentMethod">Payment Method *</label>
+        <select id="paymentMethod" name="payment" required>
+          <option value="">Select payment method</option>
+          <option value="GCash">GCash</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <p id="checkoutTotal"></p>
+
+        <button class="button button-dark full-button" type="submit" id="placeOrderButton">
+          PLACE ORDER
+        </button>
+
+        <button class="button full-button" type="button" id="backToBag">
+          BACK TO BAG
+        </button>
+
+        <p id="checkoutFeedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
