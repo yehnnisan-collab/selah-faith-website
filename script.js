@@ -16,7 +16,7 @@ const products = [
   {id:8,name:"Grace Upon Grace Tee",category:"Christian T-shirts",price:650,tag:"GRACE",sub:"UPON GRACE"}
 ];
 
-// Keep this URL the same as your existing deployed Apps Script Web App.
+// Keep your existing Google Apps Script Web App URL.
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmM6H-LOeAlH_chAHkbciYlu6qSQsqJrWZSmZTgHSklyJuqzjedNFNG8XkuyjW42I6mg/exec";
 
 const sizes = ["S","M","L","XL","XXL"];
@@ -38,10 +38,7 @@ const prayerForm = document.getElementById("prayerRequestForm");
 function getSelectedSize(product) {
   if (!hasSizes(product)) return "";
 
-  const selector = grid.querySelector(
-    `[data-size-for="${product.id}"]`
-  );
-
+  const selector = grid.querySelector(`[data-size-for="${product.id}"]`);
   const selectedSize = selector ? selector.value : "";
 
   if (!selectedSize) {
@@ -61,11 +58,7 @@ function addItemToCart(product, selectedSize) {
   if (found) {
     found.qty++;
   } else {
-    cart.push({
-      id: product.id,
-      qty: 1,
-      size: selectedSize
-    });
+    cart.push({id:product.id, qty:1, size:selectedSize});
   }
 
   renderCart();
@@ -108,9 +101,7 @@ function renderProducts(category = "All") {
     });
 }
 
-// ==========================================
 // PRODUCT FILTERS
-// ==========================================
 
 document.getElementById("filters").addEventListener("click", e => {
   if (!e.target.matches(".filter")) return;
@@ -122,9 +113,7 @@ document.getElementById("filters").addEventListener("click", e => {
   renderProducts(e.target.dataset.category);
 });
 
-// ==========================================
 // ADD TO CART / BUY NOW
-// ==========================================
 
 grid.addEventListener("click", e => {
   const button = e.target.closest("button[data-action]");
@@ -132,11 +121,9 @@ grid.addEventListener("click", e => {
 
   const id = Number(button.dataset.id);
   const product = products.find(p => p.id === id);
-
   if (!product) return;
 
   const selectedSize = getSelectedSize(product);
-
   if (selectedSize === null) return;
 
   if (button.dataset.action === "add") {
@@ -146,21 +133,14 @@ grid.addEventListener("click", e => {
   }
 
   if (button.dataset.action === "buy") {
-    cart = [{
-      id: product.id,
-      qty: 1,
-      size: selectedSize
-    }];
-
+    cart = [{id:product.id, qty:1, size:selectedSize}];
     renderCart();
     openCart();
     showCheckout();
   }
 });
 
-// ==========================================
-// CART TOTAL
-// ==========================================
+// CALCULATE TOTAL
 
 function calculateTotal() {
   return cart.reduce((sum, item) => {
@@ -169,9 +149,7 @@ function calculateTotal() {
   }, 0);
 }
 
-// ==========================================
 // DISPLAY CART
-// ==========================================
 
 function renderCart() {
   document.getElementById("cartCount").textContent =
@@ -183,7 +161,6 @@ function renderCart() {
   } else {
     cartItems.innerHTML = cart.map(item => {
       const product = products.find(p => p.id === item.id);
-
       if (!product) return "";
 
       const sizeText = item.size
@@ -207,16 +184,12 @@ function renderCart() {
     }).join("");
   }
 
-  document.getElementById("cartTotal").textContent =
-    money(calculateTotal());
-
+  document.getElementById("cartTotal").textContent = money(calculateTotal());
   document.getElementById("checkoutTotal").textContent =
     "Order Total: " + money(calculateTotal());
 }
 
-// ==========================================
 // CART QUANTITY CONTROLS
-// ==========================================
 
 cartItems.addEventListener("click", e => {
   const button = e.target.closest("button[data-action]");
@@ -224,24 +197,17 @@ cartItems.addEventListener("click", e => {
 
   const id = Number(button.dataset.id);
   const size = button.dataset.size || "";
-
-  const item = cart.find(
-    x => x.id === id && x.size === size
-  );
-
+  const item = cart.find(x => x.id === id && x.size === size);
   if (!item) return;
 
   if (button.dataset.action === "plus") item.qty++;
   if (button.dataset.action === "minus") item.qty--;
 
   cart = cart.filter(x => x.qty > 0);
-
   renderCart();
 });
 
-// ==========================================
 // OPEN / CLOSE CART
-// ==========================================
 
 function openCart() {
   document.getElementById("cartDrawer").classList.add("open");
@@ -262,7 +228,6 @@ function showCheckout() {
   cartItems.hidden = true;
   cartBottom.hidden = true;
   checkoutSection.hidden = false;
-
   renderCart();
 }
 
@@ -270,13 +235,8 @@ function backToBag() {
   checkoutSection.hidden = true;
   cartItems.hidden = false;
   cartBottom.hidden = false;
-
   document.getElementById("checkoutFeedback").textContent = "";
 }
-
-// ==========================================
-// CART BUTTON EVENTS
-// ==========================================
 
 document.getElementById("cartButton").addEventListener("click", () => {
   checkoutSection.hidden = true;
@@ -286,16 +246,11 @@ document.getElementById("cartButton").addEventListener("click", () => {
 });
 
 document.getElementById("closeCart").addEventListener("click", closeCart);
-
 document.getElementById("cartOverlay").addEventListener("click", closeCart);
-
 document.getElementById("checkoutButton").addEventListener("click", showCheckout);
-
 document.getElementById("backToBag").addEventListener("click", backToBag);
 
-// ==========================================
 // COPY ORDER SUMMARY
-// ==========================================
 
 document.getElementById("copyOrder").addEventListener("click", async () => {
   const feedback = document.getElementById("copyFeedback");
@@ -308,7 +263,6 @@ document.getElementById("copyOrder").addEventListener("click", async () => {
   const lines = cart.map(item => {
     const product = products.find(p => p.id === item.id);
     const size = item.size ? ` | Size: ${item.size}` : "";
-
     return `${product.name}${size} x ${item.qty} — ${money(product.price * item.qty)}`;
   });
 
@@ -320,13 +274,13 @@ Subtotal: ${money(calculateTotal())}`;
     await navigator.clipboard.writeText(summary);
     feedback.textContent = "Order summary copied!";
   } catch {
-    feedback.textContent =
-      "Copy unavailable. Please try again on a secure website.";
+    feedback.textContent = "Copy unavailable. Please try again on a secure website.";
   }
 });
 
 // ==========================================
 // SUBMIT CUSTOMER ORDER TO GOOGLE SHEETS
+// Customer receives order total and payment method by email.
 // ==========================================
 
 checkoutForm.addEventListener("submit", async e => {
@@ -382,14 +336,14 @@ checkoutForm.addEventListener("submit", async e => {
   isSubmitting = true;
   button.disabled = true;
   button.textContent = "SENDING ORDER...";
-  feedback.textContent =
-    "Submitting your order request. Please wait.";
+  feedback.textContent = "Submitting your order request. Please wait.";
 
   try {
     const body = new URLSearchParams();
     body.append("payload", JSON.stringify(payload));
 
-    // The no-cors response cannot confirm whether Sheets saved the order.
+    // no-cors hides the server response.
+    // Verify test orders and emails in Google Sheets and Gmail.
     await fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -397,9 +351,9 @@ checkoutForm.addEventListener("submit", async e => {
     });
 
     feedback.textContent =
-      "Your order request has been sent. Please wait for Selah Faith to confirm your order and payment details before sending payment.";
+      "Your order request was sent from this page. Please check your email for the order summary, total, and selected payment method. If you do not receive an email, contact yehnnisan@gmail.com before sending payment. Shipping fees and final payment instructions will be confirmed separately.";
 
-    button.textContent = "REQUEST SENT";
+    button.textContent = "SUBMISSION SENT";
 
   } catch (error) {
     console.error("Order submission error:", error);
@@ -440,10 +394,7 @@ if (prayerForm) {
       return;
     }
 
-    if (
-      email &&
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-    ) {
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       feedback.textContent =
         "Please enter a valid email address, or leave it blank.";
       return;
@@ -461,15 +412,14 @@ if (prayerForm) {
     isPrayerSubmitting = true;
     button.disabled = true;
     button.textContent = "SENDING REQUEST...";
-    feedback.textContent =
-      "Sending your prayer request. Please wait.";
+    feedback.textContent = "Sending your prayer request. Please wait.";
 
     try {
       const body = new URLSearchParams();
       body.append("payload", JSON.stringify(payload));
 
       // Apps Script receives this form-encoded POST.
-      // no-cors means the browser cannot read the server's response.
+      // no-cors means the browser cannot read its response.
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -477,7 +427,7 @@ if (prayerForm) {
       });
 
       feedback.textContent =
-        "Thank you for sharing your prayer request. It has been sent to the Selah Faith prayer team. Your request will be handled privately.";
+        "Thank you for sharing your prayer request. Your submission has been sent from this page. The prayer request is intended for the Selah Faith prayer team and should remain private. If you experience any issue, please contact us.";
 
       prayerForm.reset();
       button.textContent = "REQUEST SENT";
@@ -516,12 +466,9 @@ document.querySelectorAll("#mainNav a").forEach(link => {
   });
 });
 
-// ==========================================
 // CURRENT YEAR & INITIAL DISPLAY
-// ==========================================
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 renderProducts();
 renderCart();
