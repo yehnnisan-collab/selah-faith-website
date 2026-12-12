@@ -1135,3 +1135,239 @@ button:disabled {
     height: 250px;
   }
 }
+
+/* ==========================================
+   SELAH FAITH - PRAYER REQUEST SECTION
+   Append this block at the END of style.css
+========================================== */
+
+.prayer-section {
+  background: var(--cream);
+}
+
+.prayer-intro {
+  max-width: 780px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.prayer-intro h2 {
+  color: var(--dark);
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+.prayer-intro h3 {
+  color: var(--orange);
+  font-family: var(--serif);
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.prayer-intro > p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.prayer-ornament {
+  margin-top: 23px;
+  color: var(--gold);
+  font-size: 20px;
+  letter-spacing: .15em;
+}
+
+.prayer-form-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(22px, 5vw, 42px);
+  background: #eee7dc;
+  border: 1px solid #e2d7c8;
+  box-shadow: 0 12px 35px #29251f0b;
+}
+
+.prayer-form-heading {
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.prayer-form-heading h3 {
+  color: var(--dark);
+  font-family: var(--serif);
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.prayer-form-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#prayerRequestForm {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+.prayer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prayer-field label {
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.prayer-field label span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.prayer-field label .required-mark {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.prayer-field input,
+.prayer-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #ded3c3;
+  border-radius: 4px;
+  background: #fffdf9;
+  color: var(--dark);
+  font-family: var(--sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.prayer-field input {
+  min-height: 46px;
+}
+
+.prayer-field textarea {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.prayer-field input:focus,
+.prayer-field textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #c8753518;
+}
+
+.prayer-field input::placeholder,
+.prayer-field textarea::placeholder {
+  color: #a69b8d;
+}
+
+.prayer-help {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.prayer-privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  background: #f8f5ef;
+  border: 1px solid #ded3c3;
+}
+
+.prayer-privacy-note > span {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.prayer-privacy-note p {
+  color: var(--brown);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.prayer-submit {
+  min-height: 50px;
+  margin-top: 2px;
+}
+
+.prayer-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.prayer-feedback {
+  min-height: 18px;
+  margin: 0;
+  color: var(--orange-dark);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.prayer-scripture {
+  margin-top: 36px;
+  text-align: center;
+}
+
+.prayer-scripture p {
+  color: var(--dark);
+  font-family: var(--serif);
+  font-size: 25px;
+  font-style: italic;
+}
+
+.prayer-scripture span {
+  display: block;
+  margin-top: 7px;
+  color: var(--orange);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.prayer-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+@media (max-width: 650px) {
+  .prayer-intro {
+    margin-bottom: 28px;
+  }
+
+  .prayer-intro > p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .prayer-form-card {
+    padding: 23px 17px;
+  }
+
+  #prayerRequestForm {
+    gap: 16px;
+  }
+
+  .prayer-scripture p {
+    font-size: 22px;
+  }
+}
