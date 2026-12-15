@@ -1966,3 +1966,118 @@ button:disabled {
     padding: 23px 17px;
   }
 }
+
+/* SELAH FAITH - SHIPPING & DELIVERY */
+
+.shipping-section {
+  background: #F5F0E6;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.shipping-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.shipping-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+}
+
+.shipping-heading h2 em {
+  color: #B85C2B;
+}
+
+.shipping-heading > p:last-child {
+  color: #777;
+  font-size: 13px;
+}
+
+.shipping-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.shipping-card {
+  background: #fff;
+  border: 1px solid #e6ddcf;
+  padding: 35px;
+}
+
+.shipping-icon {
+  color: #D9A441;
+  font-size: 28px;
+}
+
+.shipping-card h3,
+.shipping-details h3,
+.shipping-contact h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.shipping-card p,
+.shipping-card li {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.shipping-card ul {
+  padding-left: 20px;
+}
+
+.shipping-details {
+  background: #eee7dc;
+  padding: 35px;
+  margin-top: 30px;
+}
+
+.shipping-detail-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #d9cfc0;
+}
+
+.shipping-detail-item:last-child {
+  border-bottom: none;
+}
+
+.shipping-detail-item strong {
+  color: #B85C2B;
+  font-size: 13px;
+}
+
+.shipping-detail-item p {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+
+.shipping-contact {
+  text-align: center;
+  padding-top: 45px;
+}
+
+.shipping-contact p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .shipping-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shipping-card,
+  .shipping-details {
+    padding: 25px;
+  }
+}
