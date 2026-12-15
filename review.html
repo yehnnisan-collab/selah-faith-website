@@ -1,0 +1,282 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Share your Selah Faith shopping experience and leave a customer review.">
+<title>Write a Review | Selah Faith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#F5F0E6;
+  --white:#fff;
+  --orange:#B85C2B;
+  --gold:#D9A441;
+  --dark:#29251F;
+  --muted:#777168;
+  --line:#E6DDCF;
+  --soft:#EEE7DC;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {background:var(--cream);color:var(--dark);font-family:'DM Sans',sans-serif;line-height:1.7}
+a {color:inherit;text-decoration:none}
+.top-banner {background:var(--dark);color:var(--cream);text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
+.header {padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line)}
+.brand {display:flex;align-items:center;gap:12px}
+.brand-mark {width:43px;height:43px;border:1px solid var(--gold);display:grid;place-items:center;font:25px 'Playfair Display',serif;color:var(--orange)}
+.brand-name strong {display:block;font-size:14px;letter-spacing:2px}
+.brand-name small {display:block;font-size:8px;letter-spacing:1px;color:var(--muted)}
+.back {font-size:10px;font-weight:700;letter-spacing:1px;border-bottom:1px solid var(--gold)}
+.hero {background:var(--soft);text-align:center;padding:70px 20px}
+.eyebrow {color:var(--orange);font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:15px}
+.hero h1 {font:clamp(40px,7vw,60px)/1.15 'Playfair Display',serif;font-weight:500}
+.hero h1 em {color:var(--orange)}
+.hero p:last-child {color:var(--muted);max-width:530px;margin:17px auto 0;font-size:13px}
+.form-wrap {max-width:720px;width:90%;margin:65px auto 85px}
+.form-card {background:var(--white);padding:clamp(25px,5vw,48px);border:1px solid var(--line)}
+.form-heading {text-align:center;margin-bottom:35px}
+.form-heading h2 {font:32px 'Playfair Display',serif;font-weight:500}
+.form-heading p:last-child {font-size:12px;color:var(--muted);margin-top:9px}
+.field {margin-bottom:22px}
+.field label,legend {display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+input,select,textarea {width:100%;padding:14px;font:13px 'DM Sans',sans-serif;color:var(--dark);background:#FFFEFC;border:1px solid var(--line);outline:none}
+input:focus,select:focus,textarea:focus {border-color:var(--orange)}
+textarea {resize:vertical}
+.rating-field {border:0;margin:0 0 23px}
+.stars {display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:8px}
+.stars input {position:absolute;opacity:0;width:1px;height:1px}
+.stars label {cursor:pointer;color:#D8D0C4;font-size:34px;margin:0;line-height:1}
+.stars label:hover,.stars label:hover ~ label,.stars input:checked ~ label {color:var(--gold)}
+.help {display:block;color:var(--muted);font-size:10px;margin-top:7px}
+.privacy {background:var(--cream);padding:15px;display:flex;gap:10px;margin:22px 0}
+.privacy p {color:var(--muted);font-size:11px}
+.button {display:block;width:100%;padding:16px;border:0;background:var(--dark);color:#fff;font:700 11px 'DM Sans',sans-serif;letter-spacing:1.5px;cursor:pointer}
+.button:hover {background:var(--orange)}
+.button:disabled {opacity:.65;cursor:wait}
+.feedback {font-size:12px;margin-top:15px;text-align:center;color:var(--orange)}
+.honeypot {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note {text-align:center;margin-top:23px;color:var(--muted);font-size:11px}
+.footer {background:var(--dark);color:var(--cream);text-align:center;padding:30px 15px}
+.footer strong {letter-spacing:2px;font-size:13px}
+.footer p {color:#C6BCAF;font-size:11px;margin:7px 0 15px}
+.footer a {color:var(--gold);font-size:11px}
+.footer small {display:block;color:#B4A99A;margin-top:18px;font-size:10px}
+@media(max-width:500px) {
+  .header {padding:15px 5%}
+  .brand-name small {font-size:7px}
+  .back {font-size:9px}
+  .hero {padding:55px 18px}
+  .form-wrap {margin:40px auto 55px}
+}
+</style>
+</head>
+
+<body>
+<div class="top-banner">CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE</div>
+
+<header class="header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">S</span>
+    <span class="brand-name">
+      <strong>SELAH FAITH</strong>
+      <small>WEAR YOUR FAITH. SHARE HIS LOVE.</small>
+    </span>
+  </a>
+  <a class="back" href="index.html#reviews">← BACK TO STORE</a>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">YOUR EXPERIENCE MATTERS</p>
+  <h1>Write a <em>Review.</em></h1>
+  <p>
+    Every story helps our community grow.
+    Share your experience and let others know what
+    your Selah Faith purchase means to you.
+  </p>
+</section>
+
+<main class="form-wrap">
+<div class="form-card">
+
+  <div class="form-heading">
+    <p class="eyebrow">SHARE YOUR EXPERIENCE</p>
+    <h2>Leave Your Review</h2>
+    <p>Reviews are accepted only for orders marked Delivered or Completed.</p>
+  </div>
+
+  <form id="customerReviewForm">
+
+    <div class="field">
+      <label for="reviewOrderNumber">Order Number *</label>
+      <input type="text" id="reviewOrderNumber" name="orderNumber" maxlength="30" required placeholder="Example: SF-1234ABCD" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="reviewEmail">Email Address Used at Checkout *</label>
+      <input type="email" id="reviewEmail" name="email" maxlength="254" required placeholder="Enter your checkout email" autocomplete="email">
+    </div>
+
+    <div class="field">
+      <label for="reviewProduct">Product Purchased *</label>
+      <select id="reviewProduct" name="product" required>
+        <option value="">Select your purchased product</option>
+        <option value="Yahweh Signature Tee">Yahweh Signature Tee</option>
+        <option value="None Beside Him Tee">None Beside Him Tee</option>
+        <option value="Faith Over Fear Oversized">Faith Over Fear Oversized</option>
+        <option value="Selah Everyday Hoodie">Selah Everyday Hoodie</option>
+        <option value="Walk by Faith Cap">Walk by Faith Cap</option>
+        <option value="His Love Tote Bag">His Love Tote Bag</option>
+        <option value="Scripture Bookmark Set">Scripture Bookmark Set</option>
+        <option value="Grace Upon Grace Tee">Grace Upon Grace Tee</option>
+      </select>
+    </div>
+
+    <fieldset class="rating-field">
+      <legend>Your Rating *</legend>
+
+      <div class="stars" role="radiogroup" aria-label="Choose your rating">
+        <input type="radio" id="reviewRating5" name="rating" value="5" required>
+        <label for="reviewRating5" title="5 stars">★</label>
+
+        <input type="radio" id="reviewRating4" name="rating" value="4">
+        <label for="reviewRating4" title="4 stars">★</label>
+
+        <input type="radio" id="reviewRating3" name="rating" value="3">
+        <label for="reviewRating3" title="3 stars">★</label>
+
+        <input type="radio" id="reviewRating2" name="rating" value="2">
+        <label for="reviewRating2" title="2 stars">★</label>
+
+        <input type="radio" id="reviewRating1" name="rating" value="1">
+        <label for="reviewRating1" title="1 star">★</label>
+      </div>
+
+      <small class="help">Select 1 to 5 stars.</small>
+    </fieldset>
+
+    <div class="field">
+      <label for="reviewMessage">Your Review *</label>
+      <textarea id="reviewMessage" name="review" rows="5" maxlength="1000" required placeholder="Tell us about your Selah Faith purchase..."></textarea>
+      <small class="help">Please do not include private account details or sensitive personal information.</small>
+    </div>
+
+    <div class="honeypot" aria-hidden="true">
+      <label for="reviewWebsite">Leave this field empty</label>
+      <input type="text" id="reviewWebsite" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="privacy">
+      <span>🔒</span>
+      <p>
+        Your order number and email are used to verify your purchase.
+        They will not be displayed publicly. Reviews are subject
+        to verification and approval.
+      </p>
+    </div>
+
+    <button class="button" type="submit" id="reviewSubmitButton">
+      SUBMIT REVIEW ↗
+    </button>
+
+    <p class="feedback" id="reviewFeedback" role="status" aria-live="polite"></p>
+
+  </form>
+</div>
+
+<p class="note">
+  Thank you for being part of the Selah Faith community.
+  Your feedback means so much to us.
+</p>
+</main>
+
+<footer class="footer">
+  <strong>SELAH FAITH</strong>
+  <p>Christian apparel with purpose.<br>Wear your faith. Share His love.</p>
+  <a href="index.html">← Return to Selah Faith Store</a>
+  <small>© <span id="year"></span> Selah Faith. All rights reserved.</small>
+</footer>
+
+<script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwmM6H-LOeAlH_chAHkbciYlu6qSQsqJrWZSmZTgHSklyJuqzjedNFNG8XkuyjW42I6mg/exec";
+
+const form = document.getElementById("customerReviewForm");
+const feedback = document.getElementById("reviewFeedback");
+const button = document.getElementById("reviewSubmitButton");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let isSubmitting = false;
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (isSubmitting || !form.reportValidity()) return;
+
+  const orderNumber = document.getElementById("reviewOrderNumber").value.trim().toUpperCase();
+  const email = document.getElementById("reviewEmail").value.trim();
+  const product = document.getElementById("reviewProduct").value;
+  const ratingInput = form.querySelector('input[name="rating"]:checked');
+  const review = document.getElementById("reviewMessage").value.trim();
+  const website = document.getElementById("reviewWebsite").value.trim();
+
+  if (!orderNumber || !email || !product || !ratingInput || !review) {
+    feedback.textContent = "Please complete all required fields and select a star rating.";
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    feedback.textContent = "Please enter a valid checkout email address.";
+    return;
+  }
+
+  if (website) return;
+
+  const payload = {
+    type: "customer_review",
+    orderNumber,
+    email,
+    product,
+    rating: Number(ratingInput.value),
+    review,
+    website
+  };
+
+  isSubmitting = true;
+  button.disabled = true;
+  button.textContent = "SENDING REVIEW...";
+  feedback.textContent = "Submitting your review for purchase verification...";
+
+  try {
+    const body = new URLSearchParams();
+    body.append("payload", JSON.stringify(payload));
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body
+    });
+
+    form.reset();
+
+    feedback.textContent =
+      "Your review request was submitted from this page. It will appear publicly only after your purchase is verified and the review is approved.";
+
+    button.textContent = "REVIEW SUBMITTED";
+
+  } catch (error) {
+    console.error(error);
+    feedback.textContent = "We could not send your review. Please check your connection and try again.";
+    button.textContent = "TRY AGAIN";
+
+  } finally {
+    isSubmitting = false;
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
