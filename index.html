@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <div class="announcement">CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE</div>
@@ -19,7 +20,9 @@
       <span class="brand-mark">S</span>
       <span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span>
     </a>
+
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
     <nav id="mainNav">
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
@@ -27,7 +30,9 @@
       <a href="#prayer">Prayer Request</a>
       <a href="#reviews">Reviews</a>
       <a href="#ordering">How to Order</a>
+      <a href="#shipping">Shipping & Delivery</a>
     </nav>
+
     <button class="cart-button" id="cartButton" type="button">Bag <span id="cartCount">0</span></button>
   </header>
 
@@ -39,6 +44,7 @@
         <p class="hero-text">Thoughtfully designed pieces that carry a message beyond the moment. Let what you wear point hearts to Him.</p>
         <a class="button button-dark" href="#shop">EXPLORE THE COLLECTION <span>↗</span></a>
       </div>
+
       <div class="hero-art" aria-label="Selah Faith collection visual">
         <div class="sun-disc"></div>
         <div class="shirt-shape"><span>יהוה</span><small>YAHWEH</small></div>
@@ -55,9 +61,13 @@
 
     <section class="shop-section section-wrap" id="shop">
       <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION</p><h2>Find your <em>reminder.</em></h2></div>
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Find your <em>reminder.</em></h2>
+        </div>
         <p>Everyday essentials. Eternal message.</p>
       </div>
+
       <div class="filters" id="filters">
         <button class="filter active" data-category="All" type="button">All</button>
         <button class="filter" data-category="Christian T-shirts" type="button">Christian T-shirts</button>
@@ -67,12 +77,16 @@
         <button class="filter" data-category="Tote Bags" type="button">Tote Bags</button>
         <button class="filter" data-category="Accessories" type="button">Accessories</button>
       </div>
+
       <div class="product-grid" id="productGrid"></div>
       <p class="edit-note">Sample products and prices are placeholders. Update them before publishing your store.</p>
     </section>
 
     <section class="story-section" id="story">
-      <div class="story-art"><div class="story-circle">SELAH<br><span>pause & reflect</span></div></div>
+      <div class="story-art">
+        <div class="story-circle">SELAH<br><span>pause & reflect</span></div>
+      </div>
+
       <div class="story-copy">
         <p class="eyebrow">A LITTLE ABOUT US</p>
         <h2>More than apparel.<br><em>A message to carry.</em></h2>
@@ -94,6 +108,7 @@
           <h3>Customer Reviews</h3>
           <p>Approved customer feedback</p>
         </div>
+
         <div class="review-grid" id="reviewList" aria-live="polite" aria-busy="true">
           <p class="reviews-loading">Loading customer reviews...</p>
         </div>
@@ -147,7 +162,6 @@
             <small class="review-help">Please do not include private account details or sensitive personal information.</small>
           </div>
 
-          <!-- Spam prevention: leave this hidden field empty. -->
           <div class="review-honeypot" aria-hidden="true">
             <label for="reviewWebsite">Leave this field empty</label>
             <input type="text" id="reviewWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -161,6 +175,7 @@
           <button class="button button-dark full-button review-submit" type="submit" id="reviewSubmitButton">
             SUBMIT REVIEW <span>↗</span>
           </button>
+
           <p class="review-feedback" id="reviewFeedback" aria-live="polite" role="status"></p>
         </form>
       </div>
@@ -199,7 +214,6 @@
             <small class="prayer-help">Please do not include passwords, financial account details, or other highly sensitive information.</small>
           </div>
 
-          <!-- Honeypot anti-spam field. Real visitors should leave this empty. -->
           <div class="prayer-honeypot" aria-hidden="true">
             <label for="prayerWebsite">Leave this field empty</label>
             <input type="text" id="prayerWebsite" name="website" tabindex="-1" autocomplete="off">
@@ -224,56 +238,145 @@
       </div>
     </section>
 
+    <!-- HOW TO ORDER SECTION -->
     <section class="order-section section-wrap" id="ordering">
       <p class="eyebrow">SIMPLE & EASY</p>
       <h2>How to <em>order</em></h2>
+
       <div class="steps">
         <article>
           <b>01</b>
           <h3>Choose your pieces</h3>
           <p>Browse our collection, select your preferred sizes, and add your favorites to your bag.</p>
         </article>
+
         <article>
           <b>02</b>
           <h3>Complete Checkout</h3>
           <p>Provide your name, email address, contact number, delivery address, and preferred payment method.</p>
         </article>
+
         <article>
           <b>03</b>
           <h3>Check Your Email</h3>
           <p>After your order is received, we will send your order summary, total amount, and selected payment method to your email. We will confirm shipping fees and payment instructions separately.</p>
         </article>
       </div>
+
       <div class="payment-note">
         <strong>Payment methods</strong>
         <span>GCash · Bank Transfer</span>
         <small>Check your email for your order summary and further instructions. Shipping fees will be confirmed separately. Please wait for confirmation before sending payment.</small>
       </div>
     </section>
+
+    <!-- SHIPPING & DELIVERY SECTION -->
+    <section class="shipping-section section-wrap" id="shipping">
+
+      <div class="shipping-heading">
+        <p class="eyebrow">DELIVERY WITH CARE</p>
+        <h2>Shipping & <em>Delivery</em></h2>
+        <p>Wherever you are, let your faith travel with you.</p>
+      </div>
+
+      <div class="shipping-grid">
+
+        <article class="shipping-card">
+          <span class="shipping-icon">✦</span>
+          <h3>Philippines</h3>
+          <p>We deliver faith-inspired pieces across the Philippines.</p>
+          <ul>
+            <li>Shipping fee depends on your location.</li>
+            <li>Delivery time depends on the courier.</li>
+            <li>Tracking details will be provided when available.</li>
+          </ul>
+        </article>
+
+        <article class="shipping-card">
+          <span class="shipping-icon">✧</span>
+          <h3>International Shipping</h3>
+          <p>We welcome international shipping inquiries from:</p>
+          <ul>
+            <li>South Korea</li>
+            <li>Australia</li>
+            <li>United Kingdom</li>
+            <li>United States</li>
+          </ul>
+          <p>Shipping availability and rates will be confirmed before payment.</p>
+        </article>
+
+      </div>
+
+      <div class="shipping-details">
+        <h3>Shipping Information</h3>
+
+        <div class="shipping-detail-item">
+          <strong>01. Order Processing</strong>
+          <p>Orders are prepared after order confirmation and payment verification.</p>
+        </div>
+
+        <div class="shipping-detail-item">
+          <strong>02. Shipping Fees</strong>
+          <p>Shipping charges depend on destination, parcel weight, dimensions and courier service.</p>
+        </div>
+
+        <div class="shipping-detail-item">
+          <strong>03. Delivery Time</strong>
+          <p>Estimated delivery times will be shared once the shipping service is confirmed.</p>
+        </div>
+
+        <div class="shipping-detail-item">
+          <strong>04. Customs Duties & Taxes</strong>
+          <p>International customers may be responsible for customs duties, import taxes and other applicable charges.</p>
+        </div>
+
+        <div class="shipping-detail-item">
+          <strong>05. Order Tracking</strong>
+          <p>Tracking information will be provided when available from the courier.</p>
+        </div>
+      </div>
+
+      <div class="shipping-contact">
+        <h3>Have questions about delivery?</h3>
+        <p>We're here to help you with your order.</p>
+        <a href="mailto:yehnnisan@gmail.com" class="button button-dark">
+          CONTACT US ↗
+        </a>
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <a class="brand footer-brand" href="#home">
       <span class="brand-mark">S</span>
       <span><strong>SELAH FAITH</strong><small>WEAR YOUR FAITH. SHARE HIS LOVE.</small></span>
     </a>
+
     <p>Christian apparel with purpose.</p>
+
     <div class="footer-links">
       <a href="#shop">Shop</a>
       <a href="#story">Our Story</a>
       <a href="#prayer">Prayer Request</a>
       <a href="#reviews">Reviews</a>
       <a href="#ordering">How to Order</a>
+      <a href="#shipping">Shipping & Delivery</a>
     </div>
+
     <div class="footer-contact">
       <p>Have questions or need assistance?</p>
       <a href="mailto:yehnnisan@gmail.com">Contact Us: yehnnisan@gmail.com</a>
     </div>
+
     <small>© <span id="year"></span> Selah Faith. All rights reserved.</small>
   </footer>
 
   <div class="cart-overlay" id="cartOverlay"></div>
 
+  <!-- SHOPPING BAG -->
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
     <div class="cart-head">
       <h2>Your bag</h2>
