@@ -1,0 +1,809 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track your Selah Faith order and check its latest delivery status.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Track My Order | Selah Faith</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream:#F5F0E6;
+      --white:#FFFFFF;
+      --orange:#B85C2B;
+      --gold:#D9A441;
+      --dark:#29251F;
+      --muted:#777168;
+      --line:#E6DDCF;
+      --soft:#EEE7DC;
+    }
+
+    * { box-sizing:border-box; margin:0; padding:0; }
+
+    body {
+      background:var(--cream);
+      color:var(--dark);
+      font-family:'DM Sans',sans-serif;
+      line-height:1.7;
+    }
+
+    a { color:inherit; text-decoration:none; }
+
+    .top-banner {
+      background:var(--dark);
+      color:var(--cream);
+      text-align:center;
+      padding:10px;
+      font-size:10px;
+      letter-spacing:2px;
+    }
+
+    .header {
+      padding:18px 7%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .brand-mark {
+      width:43px;
+      height:43px;
+      border:1px solid var(--gold);
+      display:grid;
+      place-items:center;
+      font:25px 'Playfair Display',serif;
+      color:var(--orange);
+    }
+
+    .brand-name strong {
+      display:block;
+      font-size:14px;
+      letter-spacing:2px;
+    }
+
+    .brand-name small {
+      display:block;
+      font-size:8px;
+      letter-spacing:1px;
+      color:var(--muted);
+    }
+
+    .back {
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1px;
+      border-bottom:1px solid var(--gold);
+    }
+
+    .hero {
+      background:var(--soft);
+      text-align:center;
+      padding:70px 20px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .eyebrow {
+      color:var(--orange);
+      font-size:10px;
+      letter-spacing:3px;
+      font-weight:700;
+      margin-bottom:15px;
+    }
+
+    .hero h1 {
+      font:clamp(40px,7vw,60px)/1.15 'Playfair Display',serif;
+      font-weight:500;
+    }
+
+    .hero h1 em { color:var(--orange); }
+
+    .hero-description {
+      color:var(--muted);
+      max-width:550px;
+      margin:18px auto 0;
+      font-size:13px;
+    }
+
+    .container {
+      max-width:760px;
+      width:90%;
+      margin:60px auto 85px;
+    }
+
+    .search-card {
+      background:var(--white);
+      border:1px solid var(--line);
+      padding:clamp(25px,5vw,45px);
+    }
+
+    .search-heading {
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .search-heading h2 {
+      font:30px 'Playfair Display',serif;
+      font-weight:500;
+    }
+
+    .search-heading p:last-child {
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+    }
+
+    .field { margin-bottom:20px; }
+
+    .field label {
+      display:block;
+      font-weight:700;
+      font-size:12px;
+      margin-bottom:8px;
+    }
+
+    input {
+      width:100%;
+      padding:15px;
+      border:1px solid var(--line);
+      background:#FFFEFC;
+      font:13px 'DM Sans',sans-serif;
+      color:var(--dark);
+      outline:none;
+    }
+
+    input:focus { border-color:var(--orange); }
+
+    .help {
+      font-size:10px;
+      color:var(--muted);
+      margin-top:7px;
+    }
+
+    .button {
+      width:100%;
+      display:block;
+      border:0;
+      padding:16px;
+      background:var(--dark);
+      color:white;
+      font:700 11px 'DM Sans',sans-serif;
+      letter-spacing:1.5px;
+      cursor:pointer;
+    }
+
+    .button:hover { background:var(--orange); }
+
+    .button:disabled {
+      opacity:.65;
+      cursor:wait;
+    }
+
+    .feedback {
+      text-align:center;
+      margin-top:15px;
+      font-size:12px;
+      color:var(--orange);
+    }
+
+    .privacy-note {
+      margin-top:20px;
+      padding:15px;
+      background:var(--cream);
+      display:flex;
+      gap:10px;
+    }
+
+    .privacy-note p {
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    .result {
+      display:none;
+      margin-top:30px;
+      background:var(--white);
+      border:1px solid var(--line);
+      padding:clamp(24px,5vw,38px);
+    }
+
+    .result.show { display:block; }
+
+    .result-heading {
+      text-align:center;
+      border-bottom:1px solid var(--line);
+      padding-bottom:22px;
+    }
+
+    .result-heading h2 {
+      font:28px 'Playfair Display',serif;
+      margin-bottom:8px;
+      font-weight:500;
+    }
+
+    .status-pill {
+      display:inline-block;
+      padding:7px 15px;
+      background:var(--soft);
+      color:var(--orange);
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      margin-top:8px;
+    }
+
+    .order-info {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+      padding:23px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .info-box small {
+      display:block;
+      color:var(--muted);
+      font-size:10px;
+      margin-bottom:5px;
+    }
+
+    .info-box strong {
+      font-size:13px;
+      overflow-wrap:anywhere;
+    }
+
+    .product-info {
+      padding:20px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .product-info h3 {
+      font:20px 'Playfair Display',serif;
+      margin-bottom:10px;
+      font-weight:500;
+    }
+
+    .product-info pre {
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+      font:12px/1.9 'DM Sans',sans-serif;
+      color:var(--muted);
+    }
+
+    .timeline-heading {
+      font:22px 'Playfair Display',serif;
+      font-weight:500;
+      margin:28px 0 22px;
+    }
+
+    .timeline {
+      position:relative;
+    }
+
+    .timeline-step {
+      display:flex;
+      gap:15px;
+      position:relative;
+      min-height:77px;
+    }
+
+    .step-marker {
+      flex-shrink:0;
+      width:28px;
+      height:28px;
+      border:2px solid var(--line);
+      border-radius:50%;
+      background:var(--white);
+      display:grid;
+      place-items:center;
+      color:var(--muted);
+      font-size:11px;
+      z-index:1;
+    }
+
+    .timeline-step:not(:last-child)::before {
+      content:"";
+      position:absolute;
+      left:13px;
+      top:27px;
+      bottom:0;
+      border-left:2px solid var(--line);
+    }
+
+    .timeline-step.completed .step-marker {
+      background:var(--orange);
+      border-color:var(--orange);
+      color:white;
+    }
+
+    .timeline-step.completed:not(:last-child)::before {
+      border-color:var(--orange);
+    }
+
+    .step-copy { padding-bottom:22px; }
+
+    .step-copy strong {
+      display:block;
+      font-size:12px;
+    }
+
+    .step-copy p {
+      font-size:11px;
+      color:var(--muted);
+      margin-top:3px;
+    }
+
+    .order-note {
+      background:var(--cream);
+      padding:17px;
+      font-size:11px;
+      color:var(--muted);
+      margin-top:15px;
+    }
+
+    .footer {
+      background:var(--dark);
+      color:var(--cream);
+      text-align:center;
+      padding:30px 15px;
+    }
+
+    .footer strong {
+      letter-spacing:2px;
+      font-size:13px;
+    }
+
+    .footer p {
+      color:#C6BCAF;
+      font-size:11px;
+      margin:7px 0 15px;
+    }
+
+    .footer a {
+      color:var(--gold);
+      font-size:11px;
+    }
+
+    .footer small {
+      display:block;
+      color:#B4A99A;
+      margin-top:18px;
+      font-size:10px;
+    }
+
+    @media(max-width:500px) {
+      .header { padding:15px 5%; }
+      .brand-name small { font-size:7px; }
+      .back { font-size:9px; }
+      .hero { padding:55px 18px; }
+      .container { margin:40px auto 55px; }
+      .order-info { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-banner">
+    CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE
+  </div>
+
+  <header class="header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">
+        <strong>SELAH FAITH</strong>
+        <small>WEAR YOUR FAITH. SHARE HIS LOVE.</small>
+      </span>
+    </a>
+
+    <a href="index.html" class="back">← BACK TO STORE</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">YOUR ORDER, EVERY STEP OF THE WAY</p>
+    <h1>Track Your <em>Order.</em></h1>
+    <p class="hero-description">
+      Enter your order number and checkout email
+      to see the latest status of your Selah Faith order.
+    </p>
+  </section>
+
+  <main class="container">
+
+    <section class="search-card">
+      <div class="search-heading">
+        <p class="eyebrow">ORDER STATUS</p>
+        <h2>Where is my order?</h2>
+        <p>Please use the same email address you entered at checkout.</p>
+      </div>
+
+      <form id="trackingForm">
+
+        <div class="field">
+          <label for="orderNumber">Order Number *</label>
+          <input
+            type="text"
+            id="orderNumber"
+            name="orderNumber"
+            maxlength="30"
+            required
+            placeholder="Example: SF-1234ABCD"
+            autocomplete="off">
+          <p class="help">Your order number can be found in your order confirmation email.</p>
+        </div>
+
+        <div class="field">
+          <label for="customerEmail">Checkout Email Address *</label>
+          <input
+            type="email"
+            id="customerEmail"
+            name="email"
+            maxlength="254"
+            required
+            placeholder="Enter your checkout email"
+            autocomplete="email">
+        </div>
+
+        <button class="button" type="submit" id="trackButton">
+          TRACK MY ORDER ↗
+        </button>
+
+        <p class="feedback" id="trackingFeedback" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <div class="privacy-note">
+        <span>🔒</span>
+        <p>
+          Your order number and email are used only to locate
+          your order. Your delivery address and phone number
+          will not be displayed on this page.
+        </p>
+      </div>
+    </section>
+
+    <!-- TRACKING RESULTS -->
+    <section class="result" id="trackingResult" aria-live="polite">
+
+      <div class="result-heading">
+        <p class="eyebrow">YOUR SELAH FAITH ORDER</p>
+        <h2>Order Details</h2>
+        <div class="status-pill" id="resultStatus">Pending Payment</div>
+      </div>
+
+      <div class="order-info">
+        <div class="info-box">
+          <small>Order Number</small>
+          <strong id="resultOrderNumber">-</strong>
+        </div>
+
+        <div class="info-box">
+          <small>Order Date</small>
+          <strong id="resultDate">-</strong>
+        </div>
+
+        <div class="info-box">
+          <small>Payment Method</small>
+          <strong id="resultPayment">-</strong>
+        </div>
+
+        <div class="info-box">
+          <small>Order Total (excluding shipping)</small>
+          <strong id="resultTotal">-</strong>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h3>Ordered Items</h3>
+        <pre id="resultProducts"></pre>
+      </div>
+
+      <h3 class="timeline-heading">Delivery Progress</h3>
+
+      <div class="timeline" id="statusTimeline">
+
+        <div class="timeline-step">
+          <div class="step-marker">1</div>
+          <div class="step-copy">
+            <strong>Order Received</strong>
+            <p>Your order has been received.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-marker">2</div>
+          <div class="step-copy">
+            <strong>Payment Confirmed</strong>
+            <p>Your full payment has been verified.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-marker">3</div>
+          <div class="step-copy">
+            <strong>Preparing Order</strong>
+            <p>Your items are being prepared.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-marker">4</div>
+          <div class="step-copy">
+            <strong>Shipped</strong>
+            <p>Your package has been dispatched.</p>
+          </div>
+        </div>
+
+        <div class="timeline-step">
+          <div class="step-marker">5</div>
+          <div class="step-copy">
+            <strong>Delivered</strong>
+            <p>Your order has been delivered.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="order-note" id="orderNote">
+        Your order status will be updated by Selah Faith.
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <strong>SELAH FAITH</strong>
+    <p>Christian apparel with purpose.<br>Wear your faith. Share His love.</p>
+    <a href="index.html">← Return to Selah Faith Store</a>
+    <small>© <span id="year"></span> Selah Faith. All rights reserved.</small>
+  </footer>
+
+  <script>
+    const GOOGLE_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbwmM6H-LOeAlH_chAHkbciYlu6qSQsqJrWZSmZTgHSklyJuqzjedNFNG8XkuyjW42I6mg/exec";
+
+    const form = document.getElementById("trackingForm");
+    const feedback = document.getElementById("trackingFeedback");
+    const button = document.getElementById("trackButton");
+    const result = document.getElementById("trackingResult");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    let activeScript = null;
+    let timeoutHandle = null;
+    let requestActive = false;
+
+    const steps = [
+      {
+        name:"Order Received",
+        description:"Your order has been received."
+      },
+      {
+        name:"Payment Confirmed",
+        description:"Your full payment has been verified."
+      },
+      {
+        name:"Preparing Order",
+        description:"Your items are being prepared."
+      },
+      {
+        name:"Shipped",
+        description:"Your package has been dispatched."
+      },
+      {
+        name:"Delivered",
+        description:"Your order has been delivered."
+      }
+    ];
+
+    function getStage(status) {
+      const value = String(status || "").trim().toLowerCase();
+
+      if (
+        value === "pending payment" ||
+        value === "order received"
+      ) return 0;
+
+      if (value === "payment confirmed") return 1;
+      if (value === "preparing order") return 2;
+      if (value === "shipped") return 3;
+
+      if (
+        value === "delivered" ||
+        value === "completed"
+      ) return 4;
+
+      return -1;
+    }
+
+    function displayTimeline(status) {
+      const timeline = document.getElementById("statusTimeline");
+      const stage = getStage(status);
+
+      timeline.replaceChildren();
+
+      steps.forEach((step, index) => {
+        const item = document.createElement("div");
+        item.className = "timeline-step";
+
+        if (stage >= index) item.classList.add("completed");
+
+        const marker = document.createElement("div");
+        marker.className = "step-marker";
+        marker.textContent = stage >= index ? "✓" : String(index + 1);
+
+        const copy = document.createElement("div");
+        copy.className = "step-copy";
+
+        const title = document.createElement("strong");
+        title.textContent = step.name;
+
+        const description = document.createElement("p");
+        description.textContent = step.description;
+
+        copy.appendChild(title);
+        copy.appendChild(description);
+        item.appendChild(marker);
+        item.appendChild(copy);
+        timeline.appendChild(item);
+      });
+
+      const note = document.getElementById("orderNote");
+
+      if (stage === 0) {
+        note.textContent =
+          "Your order has been received. It is currently awaiting full payment verification. Please follow the payment instructions sent by Selah Faith.";
+      } else if (stage === 1) {
+        note.textContent =
+          "Your payment has been confirmed. Your order will move to preparation.";
+      } else if (stage === 2) {
+        note.textContent =
+          "Your items are being prepared. Please check your email for further updates.";
+      } else if (stage === 3) {
+        note.textContent =
+          "Your order has been marked as shipped. Courier tracking details will be shared when available.";
+      } else if (stage === 4) {
+        note.textContent =
+          "Your order has been marked as delivered or completed. Thank you for shopping with Selah Faith!";
+      } else {
+        note.textContent =
+          "Latest order status: " + status +
+          ". Please contact Selah Faith if you need further assistance.";
+      }
+    }
+
+    function showOrder(order) {
+      document.getElementById("resultOrderNumber").textContent =
+        order.orderNumber || "-";
+
+      document.getElementById("resultDate").textContent =
+        order.orderDate || "-";
+
+      document.getElementById("resultPayment").textContent =
+        order.paymentMethod || "-";
+
+      const total = String(order.total || "0");
+      document.getElementById("resultTotal").textContent =
+        /₱|PHP/i.test(total) ? total : "₱" + total;
+
+      document.getElementById("resultProducts").textContent =
+        order.products || "No product details available.";
+
+      document.getElementById("resultStatus").textContent =
+        order.status || "Status unavailable";
+
+      displayTimeline(order.status);
+
+      result.classList.add("show");
+      result.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    }
+
+    function stopRequest() {
+      if (activeScript) {
+        activeScript.remove();
+        activeScript = null;
+      }
+
+      if (timeoutHandle) {
+        clearTimeout(timeoutHandle);
+        timeoutHandle = null;
+      }
+
+      requestActive = false;
+      button.disabled = false;
+      button.textContent = "TRACK MY ORDER ↗";
+    }
+
+    window.selahTrackCallback = function(response) {
+      if (!requestActive) return;
+
+      stopRequest();
+
+      if (!response || !response.success || !response.order) {
+        feedback.textContent =
+          response && response.error
+            ? response.error
+            : "We could not find an order matching those details. Please check your information.";
+        return;
+      }
+
+      feedback.textContent = "";
+      showOrder(response.order);
+    };
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (requestActive || !form.reportValidity()) return;
+
+      const orderNumber =
+        document.getElementById("orderNumber").value.trim().toUpperCase();
+
+      const email =
+        document.getElementById("customerEmail").value.trim().toLowerCase();
+
+      if (!orderNumber || !email) return;
+
+      result.classList.remove("show");
+      feedback.textContent = "Looking up your order...";
+      requestActive = true;
+
+      button.disabled = true;
+      button.textContent = "SEARCHING...";
+
+      if (activeScript) activeScript.remove();
+
+      const parameters = new URLSearchParams({
+        action: "track_order",
+        orderNumber: orderNumber,
+        email: email,
+        callback: "selahTrackCallback",
+        _: String(Date.now())
+      });
+
+      activeScript = document.createElement("script");
+      activeScript.async = true;
+      activeScript.src = GOOGLE_SCRIPT_URL + "?" + parameters.toString();
+
+      activeScript.onerror = () => {
+        if (!requestActive) return;
+        stopRequest();
+        feedback.textContent =
+          "We couldn't connect to the tracking service. Please try again later.";
+      };
+
+      timeoutHandle = setTimeout(() => {
+        if (!requestActive) return;
+        stopRequest();
+        feedback.textContent =
+          "The tracking request timed out. Please try again.";
+      }, 20000);
+
+      document.body.appendChild(activeScript);
+    });
+  </script>
+
+</body>
+</html>
