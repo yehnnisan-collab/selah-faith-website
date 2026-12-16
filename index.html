@@ -15,42 +15,49 @@
 
   <link rel="stylesheet" href="style.css?v=8">
 
-  <!-- HERO PHOTO STYLING -->
   <style>
-    .hero-photo {
-      position: relative;
+    .hero-art.hero-photo {
+      position: relative !important;
+      display: block !important;
       width: 100%;
       min-width: 0;
-      aspect-ratio: 3 / 2;
       min-height: 300px;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
+      padding: 0 !important;
+      margin: 0;
+      border: 0 !important;
+      border-radius: 0;
       background: #EEE7DC;
-      padding: 0;
-      border: 0;
-      box-shadow: none;
+      box-shadow: none !important;
+    }
+
+    .hero-art.hero-photo::before,
+    .hero-art.hero-photo::after {
+      display: none !important;
+      content: none !important;
     }
 
     .hero-photo img {
       display: block;
       width: 100%;
       height: 100%;
+      min-height: 300px;
       object-fit: cover;
       object-position: center 42%;
-    }
-
-    .hero-photo::before,
-    .hero-photo::after {
-      display: none !important;
-      content: none !important;
+      border: 0;
+      border-radius: inherit;
+      box-shadow: none;
     }
 
     @media (max-width: 700px) {
-      .hero-photo {
-        aspect-ratio: 4 / 3;
+      .hero-art.hero-photo {
         min-height: 250px;
+        aspect-ratio: 4 / 3;
       }
 
       .hero-photo img {
+        min-height: 250px;
         object-position: center center;
       }
     }
@@ -59,12 +66,10 @@
 
 <body>
 
-  <!-- ANNOUNCEMENT -->
   <div class="announcement">
     CHRISTIAN APPAREL WITH PURPOSE · MADE TO INSPIRE
   </div>
 
-  <!-- HEADER -->
   <header class="site-header">
 
     <a class="brand" href="#home" aria-label="Selah Faith home">
@@ -96,14 +101,10 @@
 
   <main>
 
-    <!-- HERO SECTION -->
     <section class="hero" id="home">
 
       <div class="hero-copy">
-
-        <p class="eyebrow">
-          FAITH-INSPIRED CLOTHING & ACCESSORIES
-        </p>
+        <p class="eyebrow">FAITH-INSPIRED CLOTHING & ACCESSORIES</p>
 
         <h1>
           Wear your faith.<br>
@@ -118,68 +119,41 @@
         <a class="button button-dark" href="#shop">
           EXPLORE THE COLLECTION <span>↗</span>
         </a>
-
       </div>
 
-      <!-- NEW SELAH FAITH FRIENDS PHOTO -->
       <div class="hero-art hero-photo">
         <img
           src="images/selah-faith-friends.png"
-          alt="A group of friends wearing Selah Faith Christian apparel"
+          alt="Friends wearing Selah Faith Christian apparel"
           fetchpriority="high">
       </div>
 
     </section>
 
-    <!-- VALUES STRIP -->
     <section class="values-strip">
       <span>✦ PURPOSE IN EVERY PIECE</span>
       <span>✦ SCRIPTURE-INSPIRED</span>
       <span>✦ MADE TO SHARE HIS LOVE</span>
     </section>
 
-    <!-- SHOP SECTION -->
     <section class="shop-section section-wrap" id="shop">
 
       <div class="section-heading">
-
         <div>
           <p class="eyebrow">THE COLLECTION</p>
           <h2>Find your <em>reminder.</em></h2>
         </div>
-
         <p>Everyday essentials. Eternal message.</p>
-
       </div>
 
       <div class="filters" id="filters">
-
         <button class="filter active" data-category="All" type="button">All</button>
-
-        <button class="filter" data-category="Christian T-shirts" type="button">
-          Christian T-shirts
-        </button>
-
-        <button class="filter" data-category="Oversized T-shirts" type="button">
-          Oversized
-        </button>
-
-        <button class="filter" data-category="Hoodies" type="button">
-          Hoodies
-        </button>
-
-        <button class="filter" data-category="Caps" type="button">
-          Caps
-        </button>
-
-        <button class="filter" data-category="Tote Bags" type="button">
-          Tote Bags
-        </button>
-
-        <button class="filter" data-category="Accessories" type="button">
-          Accessories
-        </button>
-
+        <button class="filter" data-category="Christian T-shirts" type="button">Christian T-shirts</button>
+        <button class="filter" data-category="Oversized T-shirts" type="button">Oversized</button>
+        <button class="filter" data-category="Hoodies" type="button">Hoodies</button>
+        <button class="filter" data-category="Caps" type="button">Caps</button>
+        <button class="filter" data-category="Tote Bags" type="button">Tote Bags</button>
+        <button class="filter" data-category="Accessories" type="button">Accessories</button>
       </div>
 
       <div class="product-grid" id="productGrid"></div>
@@ -190,7 +164,6 @@
 
     </section>
 
-    <!-- OUR STORY -->
     <section class="story-section" id="story">
 
       <div class="story-art">
@@ -201,7 +174,6 @@
       </div>
 
       <div class="story-copy">
-
         <p class="eyebrow">A LITTLE ABOUT US</p>
 
         <h2>
@@ -221,16 +193,13 @@
           “Whatever you do, do it all for the glory of God.”
           <span>— 1 Corinthians 10:31</span>
         </p>
-
       </div>
 
     </section>
 
-    <!-- CUSTOMER REVIEWS -->
     <section class="reviews-section section-wrap" id="reviews">
 
       <div class="reviews-intro">
-
         <p class="eyebrow">KIND WORDS FROM OUR COMMUNITY</p>
 
         <h2>
@@ -242,7 +211,6 @@
           Only approved reviews from verified, completed orders
           are displayed here.
         </p>
-
       </div>
 
       <div class="reviews-list-wrap">
@@ -261,16 +229,12 @@
       <div class="review-form-card">
 
         <div class="review-form-heading">
-
           <p class="eyebrow">SHARE YOUR EXPERIENCE</p>
-
           <h3>Have you shopped with us?</h3>
-
           <p>
             Your feedback helps our community grow.
             We would love to hear about your experience.
           </p>
-
         </div>
 
         <a
@@ -291,11 +255,9 @@
 
     </section>
 
-    <!-- PRAYER REQUEST -->
     <section class="prayer-section section-wrap" id="prayer">
 
       <div class="prayer-intro">
-
         <p class="eyebrow">✦ A MOMENT OF FAITH ✦</p>
 
         <h2>You're Not Alone.</h2>
@@ -312,17 +274,13 @@
         <div class="prayer-ornament" aria-hidden="true">
           — ✧ —
         </div>
-
       </div>
 
       <div class="prayer-form-card">
 
         <div class="prayer-form-heading">
-
           <h3>Share Your Prayer Request</h3>
-
           <p>We're honored to stand with you in prayer.</p>
-
         </div>
 
         <a
@@ -338,20 +296,15 @@
       </div>
 
       <div class="prayer-scripture">
-
         <p>“Pray without ceasing.”</p>
-
         <span>1 THESSALONIANS 5:17</span>
-
       </div>
 
     </section>
 
-    <!-- HOW TO ORDER -->
     <section class="order-section section-wrap" id="ordering">
 
       <p class="eyebrow">SIMPLE & EASY</p>
-
       <h2>How to <em>order</em></h2>
 
       <div class="steps">
@@ -386,9 +339,7 @@
 
       </div>
 
-      <!-- PAYMENT POLICY -->
       <div class="payment-note">
-
         <strong>PAYMENT FIRST · PREPAID ORDERS ONLY</strong>
 
         <span>GCash · Bank Transfer · NO CASH ON DELIVERY</span>
@@ -401,10 +352,8 @@
           Orders will only be prepared after payment has been
           received and verified.
         </small>
-
       </div>
 
-      <!-- CUSTOMER ORDER TRACKING -->
       <div style="text-align:center;margin-top:35px;padding:25px;background:#eee7dc;">
 
         <p class="eyebrow">ALREADY PLACED AN ORDER?</p>
@@ -430,14 +379,13 @@
 
       </div>
 
-      <!-- SHIPPING AND FAQ -->
       <div style="margin-top:25px;display:flex;justify-content:center;flex-wrap:wrap;gap:20px;">
 
         <a
           href="shipping.html"
           target="_blank"
           rel="noopener"
-          style="font-size:11px;color:#B85C2B;text-decoration:underline;">
+          style="font-size:11px;color:var(--orange);text-decoration:underline;">
 
           Shipping & Delivery Information ↗
 
@@ -447,7 +395,7 @@
           href="faq.html"
           target="_blank"
           rel="noopener"
-          style="font-size:11px;color:#B85C2B;text-decoration:underline;">
+          style="font-size:11px;color:var(--orange);text-decoration:underline;">
 
           Frequently Asked Questions ↗
 
@@ -459,18 +407,14 @@
 
   </main>
 
-  <!-- FOOTER -->
   <footer>
 
     <a class="brand footer-brand" href="#home">
-
       <span class="brand-mark">S</span>
-
       <span>
         <strong>SELAH FAITH</strong>
         <small>WEAR YOUR FAITH. SHARE HIS LOVE.</small>
       </span>
-
     </a>
 
     <p>Christian apparel with purpose.</p>
@@ -478,43 +422,23 @@
     <div class="footer-links">
 
       <a href="#shop">Shop</a>
-
       <a href="#story">Our Story</a>
-
-      <a href="prayer.html" target="_blank" rel="noopener">
-        Prayer Request ↗
-      </a>
-
+      <a href="prayer.html" target="_blank" rel="noopener">Prayer Request ↗</a>
       <a href="#reviews">Reviews</a>
-
-      <a href="review.html" target="_blank" rel="noopener">
-        Write a Review ↗
-      </a>
-
+      <a href="review.html" target="_blank" rel="noopener">Write a Review ↗</a>
       <a href="#ordering">How to Order</a>
-
-      <a href="track-order.html" target="_blank" rel="noopener">
-        Track My Order ↗
-      </a>
-
-      <a href="shipping.html" target="_blank" rel="noopener">
-        Shipping & Delivery ↗
-      </a>
-
-      <a href="faq.html" target="_blank" rel="noopener">
-        FAQ ↗
-      </a>
+      <a href="track-order.html" target="_blank" rel="noopener">Track My Order ↗</a>
+      <a href="shipping.html" target="_blank" rel="noopener">Shipping & Delivery ↗</a>
+      <a href="faq.html" target="_blank" rel="noopener">FAQ ↗</a>
 
     </div>
 
     <div class="footer-contact">
-
       <p>Have questions or need assistance?</p>
 
       <a href="mailto:yehnnisan@gmail.com">
         Contact Us: yehnnisan@gmail.com
       </a>
-
     </div>
 
     <small>
@@ -523,10 +447,8 @@
 
   </footer>
 
-  <!-- CART OVERLAY -->
   <div class="cart-overlay" id="cartOverlay"></div>
 
-  <!-- SHOPPING BAG -->
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping bag">
 
     <div class="cart-head">
@@ -578,7 +500,6 @@
 
     </div>
 
-    <!-- CHECKOUT FORM -->
     <div id="checkoutFormSection" hidden>
 
       <h2>Checkout Details</h2>
@@ -640,7 +561,6 @@
 
   </aside>
 
-  <!-- EXISTING STORE JAVASCRIPT -->
   <script src="script.js?v=5" defer></script>
 
 </body>
